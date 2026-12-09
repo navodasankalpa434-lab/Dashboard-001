@@ -32,7 +32,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT);
         """)
         c.execute('INSERT OR IGNORE INTO users VALUES(?,?,?,?)',
-                  ('admin', generate_password_hash('Admin@123'), 'admin', 0))
+                  ('admin', generate_password_hash('Admin@123'), 'shadowXD', 0))
         if os.environ.get('ADMIN_PASS'):
             c.execute('UPDATE users SET pass=? WHERE name=?',
                       (generate_password_hash(os.environ['ADMIN_PASS']), 'admin'))
